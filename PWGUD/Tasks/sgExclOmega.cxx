@@ -25,7 +25,6 @@
 #include <Framework/Configurable.h>
 #include <Framework/HistogramRegistry.h>
 #include <Framework/HistogramSpec.h>
-#include <Framework/O2DatabasePDGPlugin.h>
 #include <Framework/runDataProcessing.h>
 
 #include <TLorentzVector.h>
@@ -41,7 +40,6 @@ using namespace o2::framework::expressions;
 
 struct SGExclOmega {
   SGSelector sgSelector;
-  Service<o2::framework::O2DatabasePDG> pdg;
   Configurable<float> FV0_cut{"FV0", 100., "FV0A threshold"};
   Configurable<float> FT0A_cut{"FT0A", 100., "FT0A threshold"};
   Configurable<float> FT0C_cut{"FT0C", 50., "FT0C threshold"};
