@@ -58,130 +58,130 @@ struct SGInclJpsi {
   Configurable<float> nsigmatpc_cut{"nsigmatpc", 3.0, "nsigma tpc cut"};
   Configurable<float> nsigmatof_cut{"nsigmatof", 9.0, "nsigma tof cut"};
   Configurable<bool> use_tof{"Use_TOF", true, "TOF PID"};
-  HistogramRegistry registry{
-    "registry",
-    {
-
-      {"GapSide", "Gap Side; Entries", {HistType::kTH1F, {{4, -1.5, 2.5}}}},
-      {"TrueGapSide", "Gap Side; Entries", {HistType::kTH1F, {{4, -1.5, 2.5}}}},
-      {"Ntr", "Ntracks", {HistType::kTH1F, {{50, -.5, 49.5}}}},
-      {"Ntr_0", "Ntracks", {HistType::kTH1F, {{50, -.5, 49.5}}}},
-      {"Ntr_1", "Ntracks", {HistType::kTH1F, {{50, -.5, 49.5}}}},
-      {"Ntr_2", "Ntracks", {HistType::kTH1F, {{50, -.5, 49.5}}}},
-      {"Ntr_3", "Ntracks", {HistType::kTH1F, {{50, -.5, 49.5}}}},
-      {"os_mm_pT", "pT (GeV/c); Entries", {HistType::kTH1F, {{5000, 0, 10}}}},
-      {"os_mm_eTa", "eTa (GeV/c); Entries", {HistType::kTH1F, {{100, -1., 1.}}}},
-      {"os_mm_invm", "Mass (GeV/c^2); Entries", {HistType::kTH1F, {{5000, 0, 10}}}},
-      {"ss_mm_pT", "pT (GeV/c); Entries", {HistType::kTH1F, {{5000, 0, 10}}}},
-      {"ss_mm_eTa", "eTa (GeV/c); Entries", {HistType::kTH1F, {{100, -1., 1.}}}},
-      {"ss_mm_invm", "Mass (GeV/c^2); Entries", {HistType::kTH1F, {{5000, 0, 10}}}},
-      {"os_mm_pT_0", "pT (GeV/c); Entries", {HistType::kTH1F, {{5000, 0, 10}}}},
-      {"os_mm_eTa_0", "eTa (GeV/c); Entries", {HistType::kTH1F, {{100, -1., 1.}}}},
-      {"os_mm_invm_0", "Mass (GeV/c^2); Entries", {HistType::kTH1F, {{5000, 0, 10}}}},
-      {"ss_mm_pT_0", "pT (GeV/c); Entries", {HistType::kTH1F, {{5000, 0, 10}}}},
-      {"ss_mm_eTa_0", "eTa (GeV/c); Entries", {HistType::kTH1F, {{100, -1., 1.}}}},
-      {"ss_mm_invm_0", "Mass (GeV/c^2); Entries", {HistType::kTH1F, {{5000, 0, 10}}}},
-      {"os_mm_pT_1", "pT (GeV/c); Entries", {HistType::kTH1F, {{5000, 0, 10}}}},
-      {"os_mm_eTa_1", "eTa (GeV/c); Entries", {HistType::kTH1F, {{100, -1., 1.}}}},
-      {"os_mm_invm_1", "Mass (GeV/c^2); Entries", {HistType::kTH1F, {{5000, 0, 10}}}},
-      {"ss_mm_pT_1", "pT (GeV/c); Entries", {HistType::kTH1F, {{5000, 0, 10}}}},
-      {"ss_mm_eTa_1", "eTa (GeV/c); Entries", {HistType::kTH1F, {{100, -1., 1.}}}},
-      {"ss_mm_invm_1", "Mass (GeV/c^2); Entries", {HistType::kTH1F, {{5000, 0, 10}}}},
-      {"os_mm_pT_2", "pT (GeV/c); Entries", {HistType::kTH1F, {{5000, 0, 10}}}},
-      {"os_mm_eTa_2", "eTa (GeV/c); Entries", {HistType::kTH1F, {{100, -1., 1.}}}},
-      {"os_mm_invm_2", "Mass (GeV/c^2); Entries", {HistType::kTH1F, {{5000, 0, 10}}}},
-      {"ss_mm_pT_2", "pT (GeV/c); Entries", {HistType::kTH1F, {{5000, 0, 10}}}},
-      {"ss_mm_eTa_2", "eTa (GeV/c); Entries", {HistType::kTH1F, {{100, -1., 1.}}}},
-      {"ss_mm_invm_2", "Mass (GeV/c^2); Entries", {HistType::kTH1F, {{5000, 0, 10}}}},
-      {"os_mm_pT_3", "pT (GeV/c); Entries", {HistType::kTH1F, {{5000, 0, 10}}}},
-      {"os_mm_eTa_3", "eTa (GeV/c); Entries", {HistType::kTH1F, {{100, -1., 1.}}}},
-      {"os_mm_invm_3", "Mass (GeV/c^2); Entries", {HistType::kTH1F, {{5000, 0, 10}}}},
-      {"ss_mm_pT_3", "pT (GeV/c); Entries", {HistType::kTH1F, {{5000, 0, 10}}}},
-      {"ss_mm_eTa_3", "eTa (GeV/c); Entries", {HistType::kTH1F, {{100, -1., 1.}}}},
-      {"ss_mm_invm_3", "Mass (GeV/c^2); Entries", {HistType::kTH1F, {{5000, 0, 10}}}},
-      {"os_Ntr_mm_invm_0", "N tracks vs #mu#mu Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}},
-      {"os_Ntr_mm_invm_1", "N tracks vs #mu#mu Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}},
-      {"os_Ntr_mm_invm_2", "N tracks vs #mu#mu Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}},
-      {"os_Ntr_mm_invm_3", "N tracks vs #mu#mu Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}},
-      {"ss_Ntr_mm_invm_0", "N tracks vs #mu#mu Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}},
-      {"ss_Ntr_mm_invm_1", "N tracks vs #mu#mu Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}},
-      {"ss_Ntr_mm_invm_2", "N tracks vs #mu#mu Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}},
-      {"ss_Ntr_mm_invm_3", "N tracks vs #mu#mu Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}},
-      {"sss_Ntr_mm_invm_0", "N tracks vs #mu#mu Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}},
-      {"sss_Ntr_mm_invm_1", "N tracks vs #mu#mu Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}},
-      {"sss_Ntr_mm_invm_2", "N tracks vs #mu#mu Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}},
-      {"sss_Ntr_mm_invm_3", "N tracks vs #mu#mu Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}},
-      {"os_ee_pT", "pT (GeV/c); Entries", {HistType::kTH1F, {{5000, 0, 10}}}},
-      {"os_ee_eTa", "eTa (GeV/c); Entries", {HistType::kTH1F, {{100, -1., 1.}}}},
-      {"os_ee_invm", "Mass (GeV/c^2); Entries", {HistType::kTH1F, {{5000, 0, 10}}}},
-      {"ss_ee_pT", "pT (GeV/c); Entries", {HistType::kTH1F, {{5000, 0, 10}}}},
-      {"ss_ee_eTa", "eTa (GeV/c); Entries", {HistType::kTH1F, {{100, -1., 1.}}}},
-      {"ss_ee_invm", "Mass (GeV/c^2); Entries", {HistType::kTH1F, {{5000, 0, 10}}}},
-      {"os_ee_pT_0", "pT (GeV/c); Entries", {HistType::kTH1F, {{5000, 0, 10}}}},
-      {"os_ee_eTa_0", "eTa (GeV/c); Entries", {HistType::kTH1F, {{100, -1., 1.}}}},
-      {"os_ee_invm_0", "Mass (GeV/c^2); Entries", {HistType::kTH1F, {{5000, 0, 10}}}},
-      {"ss_ee_pT_0", "pT (GeV/c); Entries", {HistType::kTH1F, {{5000, 0, 10}}}},
-      {"ss_ee_eTa_0", "eTa (GeV/c); Entries", {HistType::kTH1F, {{100, -1., 1.}}}},
-      {"ss_ee_invm_0", "Mass (GeV/c^2); Entries", {HistType::kTH1F, {{5000, 0, 10}}}},
-      {"os_ee_pT_1", "pT (GeV/c); Entries", {HistType::kTH1F, {{5000, 0, 10}}}},
-      {"os_ee_eTa_1", "eTa (GeV/c); Entries", {HistType::kTH1F, {{100, -1., 1.}}}},
-      {"os_ee_invm_1", "Mass (GeV/c^2); Entries", {HistType::kTH1F, {{5000, 0, 10}}}},
-      {"ss_ee_pT_1", "pT (GeV/c); Entries", {HistType::kTH1F, {{5000, 0, 10}}}},
-      {"ss_ee_eTa_1", "eTa (GeV/c); Entries", {HistType::kTH1F, {{100, -1., 1.}}}},
-      {"ss_ee_invm_1", "Mass (GeV/c^2); Entries", {HistType::kTH1F, {{5000, 0, 10}}}},
-      {"os_ee_pT_2", "pT (GeV/c); Entries", {HistType::kTH1F, {{5000, 0, 10}}}},
-      {"os_ee_eTa_2", "eTa (GeV/c); Entries", {HistType::kTH1F, {{100, -1., 1.}}}},
-      {"os_ee_invm_2", "Mass (GeV/c^2); Entries", {HistType::kTH1F, {{5000, 0, 10}}}},
-      {"ss_ee_pT_2", "pT (GeV/c); Entries", {HistType::kTH1F, {{5000, 0, 10}}}},
-      {"ss_ee_eTa_2", "eTa (GeV/c); Entries", {HistType::kTH1F, {{100, -1., 1.}}}},
-      {"ss_ee_invm_2", "Mass (GeV/c^2); Entries", {HistType::kTH1F, {{5000, 0, 10}}}},
-      {"os_ee_pT_3", "pT (GeV/c); Entries", {HistType::kTH1F, {{5000, 0, 10}}}},
-      {"os_ee_eTa_3", "eTa (GeV/c); Entries", {HistType::kTH1F, {{100, -1., 1.}}}},
-      {"os_ee_invm_3", "Mass (GeV/c^2); Entries", {HistType::kTH1F, {{5000, 0, 10}}}},
-      {"ss_ee_pT_3", "pT (GeV/c); Entries", {HistType::kTH1F, {{5000, 0, 10}}}},
-      {"ss_ee_eTa_3", "eTa (GeV/c); Entries", {HistType::kTH1F, {{100, -1., 1.}}}},
-      {"ss_ee_invm_3", "Mass (GeV/c^2); Entries", {HistType::kTH1F, {{5000, 0, 10}}}},
-      {"os_ee_pt_invm_0", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}},
-      {"os_ee_pt_invm_1", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}},
-      {"os_ee_pt_invm_2", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}},
-      {"os_ee_pt_invm_3", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}},
-      {"os_mm_pt_invm_0", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}},
-      {"os_mm_pt_invm_1", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}},
-      {"os_mm_pt_invm_2", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}},
-      {"os_mm_pt_invm_3", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}},
-      {"os_Ntr_ee_invm_0", "N tracks vs ee Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}},
-      {"os_Ntr_ee_invm_1", "N tracks vs ee Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}},
-      {"os_Ntr_ee_invm_2", "N tracks vs ee Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}},
-      {"os_Ntr_ee_invm_3", "N tracks vs ee Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}},
-      {"ss_ee_pt_invm_0", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}},
-      {"ss_ee_pt_invm_1", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}},
-      {"ss_ee_pt_invm_2", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}},
-      {"ss_ee_pt_invm_3", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}},
-      {"ss_mm_pt_invm_0", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}},
-      {"ss_mm_pt_invm_1", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}},
-      {"ss_mm_pt_invm_2", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}},
-      {"ss_mm_pt_invm_3", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}},
-      {"ss_Ntr_ee_invm_0", "N tracks vs ee Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}},
-      {"ss_Ntr_ee_invm_1", "N tracks vs ee Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}},
-      {"ss_Ntr_ee_invm_2", "N tracks vs ee Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}},
-      {"ss_Ntr_ee_invm_3", "N tracks vs ee Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}},
-      {"sss_ee_pt_invm_0", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}},
-      {"sss_ee_pt_invm_1", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}},
-      {"sss_ee_pt_invm_2", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}},
-      {"sss_ee_pt_invm_3", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}},
-      {"sss_mm_pt_invm_0", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}},
-      {"sss_mm_pt_invm_1", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}},
-      {"sss_mm_pt_invm_2", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}},
-      {"sss_mm_pt_invm_3", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}},
-      {"sss_Ntr_ee_invm_0", "N tracks vs ee Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}},
-      {"sss_Ntr_ee_invm_1", "N tracks vs ee Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}},
-      {"sss_Ntr_ee_invm_2", "N tracks vs ee Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}},
-      {"sss_Ntr_ee_invm_3", "N tracks vs ee Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}},
-    }};
+  HistogramRegistry registry{"registry", {}};
   using udtracks = soa::Join<aod::UDTracks, aod::UDTracksExtra, aod::UDTracksPID>;
   using udtracksfull = soa::Join<aod::UDTracks, aod::UDTracksPID, aod::UDTracksExtra, aod::UDTracksFlags, aod::UDTracksDCA>;
   using UDCollisionsFull = soa::Join<aod::UDCollisions, aod::SGCollisions, aod::UDCollisionsSels, aod::UDZdcsReduced>; //
   using UDCollisionFull = UDCollisionsFull::iterator;
+
+  void init(InitContext&)
+  {
+    registry.add({"GapSide", "Gap Side; Entries", {HistType::kTH1F, {{4, -1.5, 2.5}}}});
+    registry.add({"TrueGapSide", "Gap Side; Entries", {HistType::kTH1F, {{4, -1.5, 2.5}}}});
+    registry.add({"Ntr", "Ntracks", {HistType::kTH1F, {{50, -.5, 49.5}}}});
+    registry.add({"Ntr_0", "Ntracks", {HistType::kTH1F, {{50, -.5, 49.5}}}});
+    registry.add({"Ntr_1", "Ntracks", {HistType::kTH1F, {{50, -.5, 49.5}}}});
+    registry.add({"Ntr_2", "Ntracks", {HistType::kTH1F, {{50, -.5, 49.5}}}});
+    registry.add({"Ntr_3", "Ntracks", {HistType::kTH1F, {{50, -.5, 49.5}}}});
+    registry.add({"os_mm_pT", "pT (GeV/c); Entries", {HistType::kTH1F, {{5000, 0, 10}}}});
+    registry.add({"os_mm_eTa", "eTa (GeV/c); Entries", {HistType::kTH1F, {{100, -1., 1.}}}});
+    registry.add({"os_mm_invm", "Mass (GeV/c^2); Entries", {HistType::kTH1F, {{5000, 0, 10}}}});
+    registry.add({"ss_mm_pT", "pT (GeV/c); Entries", {HistType::kTH1F, {{5000, 0, 10}}}});
+    registry.add({"ss_mm_eTa", "eTa (GeV/c); Entries", {HistType::kTH1F, {{100, -1., 1.}}}});
+    registry.add({"ss_mm_invm", "Mass (GeV/c^2); Entries", {HistType::kTH1F, {{5000, 0, 10}}}});
+    registry.add({"os_mm_pT_0", "pT (GeV/c); Entries", {HistType::kTH1F, {{5000, 0, 10}}}});
+    registry.add({"os_mm_eTa_0", "eTa (GeV/c); Entries", {HistType::kTH1F, {{100, -1., 1.}}}});
+    registry.add({"os_mm_invm_0", "Mass (GeV/c^2); Entries", {HistType::kTH1F, {{5000, 0, 10}}}});
+    registry.add({"ss_mm_pT_0", "pT (GeV/c); Entries", {HistType::kTH1F, {{5000, 0, 10}}}});
+    registry.add({"ss_mm_eTa_0", "eTa (GeV/c); Entries", {HistType::kTH1F, {{100, -1., 1.}}}});
+    registry.add({"ss_mm_invm_0", "Mass (GeV/c^2); Entries", {HistType::kTH1F, {{5000, 0, 10}}}});
+    registry.add({"os_mm_pT_1", "pT (GeV/c); Entries", {HistType::kTH1F, {{5000, 0, 10}}}});
+    registry.add({"os_mm_eTa_1", "eTa (GeV/c); Entries", {HistType::kTH1F, {{100, -1., 1.}}}});
+    registry.add({"os_mm_invm_1", "Mass (GeV/c^2); Entries", {HistType::kTH1F, {{5000, 0, 10}}}});
+    registry.add({"ss_mm_pT_1", "pT (GeV/c); Entries", {HistType::kTH1F, {{5000, 0, 10}}}});
+    registry.add({"ss_mm_eTa_1", "eTa (GeV/c); Entries", {HistType::kTH1F, {{100, -1., 1.}}}});
+    registry.add({"ss_mm_invm_1", "Mass (GeV/c^2); Entries", {HistType::kTH1F, {{5000, 0, 10}}}});
+    registry.add({"os_mm_pT_2", "pT (GeV/c); Entries", {HistType::kTH1F, {{5000, 0, 10}}}});
+    registry.add({"os_mm_eTa_2", "eTa (GeV/c); Entries", {HistType::kTH1F, {{100, -1., 1.}}}});
+    registry.add({"os_mm_invm_2", "Mass (GeV/c^2); Entries", {HistType::kTH1F, {{5000, 0, 10}}}});
+    registry.add({"ss_mm_pT_2", "pT (GeV/c); Entries", {HistType::kTH1F, {{5000, 0, 10}}}});
+    registry.add({"ss_mm_eTa_2", "eTa (GeV/c); Entries", {HistType::kTH1F, {{100, -1., 1.}}}});
+    registry.add({"ss_mm_invm_2", "Mass (GeV/c^2); Entries", {HistType::kTH1F, {{5000, 0, 10}}}});
+    registry.add({"os_mm_pT_3", "pT (GeV/c); Entries", {HistType::kTH1F, {{5000, 0, 10}}}});
+    registry.add({"os_mm_eTa_3", "eTa (GeV/c); Entries", {HistType::kTH1F, {{100, -1., 1.}}}});
+    registry.add({"os_mm_invm_3", "Mass (GeV/c^2); Entries", {HistType::kTH1F, {{5000, 0, 10}}}});
+    registry.add({"ss_mm_pT_3", "pT (GeV/c); Entries", {HistType::kTH1F, {{5000, 0, 10}}}});
+    registry.add({"ss_mm_eTa_3", "eTa (GeV/c); Entries", {HistType::kTH1F, {{100, -1., 1.}}}});
+    registry.add({"ss_mm_invm_3", "Mass (GeV/c^2); Entries", {HistType::kTH1F, {{5000, 0, 10}}}});
+    registry.add({"os_Ntr_mm_invm_0", "N tracks vs #mu#mu Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}});
+    registry.add({"os_Ntr_mm_invm_1", "N tracks vs #mu#mu Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}});
+    registry.add({"os_Ntr_mm_invm_2", "N tracks vs #mu#mu Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}});
+    registry.add({"os_Ntr_mm_invm_3", "N tracks vs #mu#mu Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}});
+    registry.add({"ss_Ntr_mm_invm_0", "N tracks vs #mu#mu Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}});
+    registry.add({"ss_Ntr_mm_invm_1", "N tracks vs #mu#mu Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}});
+    registry.add({"ss_Ntr_mm_invm_2", "N tracks vs #mu#mu Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}});
+    registry.add({"ss_Ntr_mm_invm_3", "N tracks vs #mu#mu Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}});
+    registry.add({"sss_Ntr_mm_invm_0", "N tracks vs #mu#mu Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}});
+    registry.add({"sss_Ntr_mm_invm_1", "N tracks vs #mu#mu Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}});
+    registry.add({"sss_Ntr_mm_invm_2", "N tracks vs #mu#mu Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}});
+    registry.add({"sss_Ntr_mm_invm_3", "N tracks vs #mu#mu Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}});
+    registry.add({"os_ee_pT", "pT (GeV/c); Entries", {HistType::kTH1F, {{5000, 0, 10}}}});
+    registry.add({"os_ee_eTa", "eTa (GeV/c); Entries", {HistType::kTH1F, {{100, -1., 1.}}}});
+    registry.add({"os_ee_invm", "Mass (GeV/c^2); Entries", {HistType::kTH1F, {{5000, 0, 10}}}});
+    registry.add({"ss_ee_pT", "pT (GeV/c); Entries", {HistType::kTH1F, {{5000, 0, 10}}}});
+    registry.add({"ss_ee_eTa", "eTa (GeV/c); Entries", {HistType::kTH1F, {{100, -1., 1.}}}});
+    registry.add({"ss_ee_invm", "Mass (GeV/c^2); Entries", {HistType::kTH1F, {{5000, 0, 10}}}});
+    registry.add({"os_ee_pT_0", "pT (GeV/c); Entries", {HistType::kTH1F, {{5000, 0, 10}}}});
+    registry.add({"os_ee_eTa_0", "eTa (GeV/c); Entries", {HistType::kTH1F, {{100, -1., 1.}}}});
+    registry.add({"os_ee_invm_0", "Mass (GeV/c^2); Entries", {HistType::kTH1F, {{5000, 0, 10}}}});
+    registry.add({"ss_ee_pT_0", "pT (GeV/c); Entries", {HistType::kTH1F, {{5000, 0, 10}}}});
+    registry.add({"ss_ee_eTa_0", "eTa (GeV/c); Entries", {HistType::kTH1F, {{100, -1., 1.}}}});
+    registry.add({"ss_ee_invm_0", "Mass (GeV/c^2); Entries", {HistType::kTH1F, {{5000, 0, 10}}}});
+    registry.add({"os_ee_pT_1", "pT (GeV/c); Entries", {HistType::kTH1F, {{5000, 0, 10}}}});
+    registry.add({"os_ee_eTa_1", "eTa (GeV/c); Entries", {HistType::kTH1F, {{100, -1., 1.}}}});
+    registry.add({"os_ee_invm_1", "Mass (GeV/c^2); Entries", {HistType::kTH1F, {{5000, 0, 10}}}});
+    registry.add({"ss_ee_pT_1", "pT (GeV/c); Entries", {HistType::kTH1F, {{5000, 0, 10}}}});
+    registry.add({"ss_ee_eTa_1", "eTa (GeV/c); Entries", {HistType::kTH1F, {{100, -1., 1.}}}});
+    registry.add({"ss_ee_invm_1", "Mass (GeV/c^2); Entries", {HistType::kTH1F, {{5000, 0, 10}}}});
+    registry.add({"os_ee_pT_2", "pT (GeV/c); Entries", {HistType::kTH1F, {{5000, 0, 10}}}});
+    registry.add({"os_ee_eTa_2", "eTa (GeV/c); Entries", {HistType::kTH1F, {{100, -1., 1.}}}});
+    registry.add({"os_ee_invm_2", "Mass (GeV/c^2); Entries", {HistType::kTH1F, {{5000, 0, 10}}}});
+    registry.add({"ss_ee_pT_2", "pT (GeV/c); Entries", {HistType::kTH1F, {{5000, 0, 10}}}});
+    registry.add({"ss_ee_eTa_2", "eTa (GeV/c); Entries", {HistType::kTH1F, {{100, -1., 1.}}}});
+    registry.add({"ss_ee_invm_2", "Mass (GeV/c^2); Entries", {HistType::kTH1F, {{5000, 0, 10}}}});
+    registry.add({"os_ee_pT_3", "pT (GeV/c); Entries", {HistType::kTH1F, {{5000, 0, 10}}}});
+    registry.add({"os_ee_eTa_3", "eTa (GeV/c); Entries", {HistType::kTH1F, {{100, -1., 1.}}}});
+    registry.add({"os_ee_invm_3", "Mass (GeV/c^2); Entries", {HistType::kTH1F, {{5000, 0, 10}}}});
+    registry.add({"ss_ee_pT_3", "pT (GeV/c); Entries", {HistType::kTH1F, {{5000, 0, 10}}}});
+    registry.add({"ss_ee_eTa_3", "eTa (GeV/c); Entries", {HistType::kTH1F, {{100, -1., 1.}}}});
+    registry.add({"ss_ee_invm_3", "Mass (GeV/c^2); Entries", {HistType::kTH1F, {{5000, 0, 10}}}});
+    registry.add({"os_ee_pt_invm_0", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}});
+    registry.add({"os_ee_pt_invm_1", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}});
+    registry.add({"os_ee_pt_invm_2", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}});
+    registry.add({"os_ee_pt_invm_3", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}});
+    registry.add({"os_mm_pt_invm_0", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}});
+    registry.add({"os_mm_pt_invm_1", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}});
+    registry.add({"os_mm_pt_invm_2", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}});
+    registry.add({"os_mm_pt_invm_3", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}});
+    registry.add({"os_Ntr_ee_invm_0", "N tracks vs ee Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}});
+    registry.add({"os_Ntr_ee_invm_1", "N tracks vs ee Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}});
+    registry.add({"os_Ntr_ee_invm_2", "N tracks vs ee Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}});
+    registry.add({"os_Ntr_ee_invm_3", "N tracks vs ee Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}});
+    registry.add({"ss_ee_pt_invm_0", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}});
+    registry.add({"ss_ee_pt_invm_1", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}});
+    registry.add({"ss_ee_pt_invm_2", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}});
+    registry.add({"ss_ee_pt_invm_3", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}});
+    registry.add({"ss_mm_pt_invm_0", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}});
+    registry.add({"ss_mm_pt_invm_1", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}});
+    registry.add({"ss_mm_pt_invm_2", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}});
+    registry.add({"ss_mm_pt_invm_3", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}});
+    registry.add({"ss_Ntr_ee_invm_0", "N tracks vs ee Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}});
+    registry.add({"ss_Ntr_ee_invm_1", "N tracks vs ee Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}});
+    registry.add({"ss_Ntr_ee_invm_2", "N tracks vs ee Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}});
+    registry.add({"ss_Ntr_ee_invm_3", "N tracks vs ee Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}});
+    registry.add({"sss_ee_pt_invm_0", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}});
+    registry.add({"sss_ee_pt_invm_1", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}});
+    registry.add({"sss_ee_pt_invm_2", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}});
+    registry.add({"sss_ee_pt_invm_3", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}});
+    registry.add({"sss_mm_pt_invm_0", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}});
+    registry.add({"sss_mm_pt_invm_1", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}});
+    registry.add({"sss_mm_pt_invm_2", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}});
+    registry.add({"sss_mm_pt_invm_3", "N tracks vs ee Mass", {HistType::kTH2F, {{500, 0, 10}, {600, 2., 5.}}}});
+    registry.add({"sss_Ntr_ee_invm_0", "N tracks vs ee Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}});
+    registry.add({"sss_Ntr_ee_invm_1", "N tracks vs ee Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}});
+    registry.add({"sss_Ntr_ee_invm_2", "N tracks vs ee Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}});
+    registry.add({"sss_Ntr_ee_invm_3", "N tracks vs ee Mass", {HistType::kTH2F, {{48, 1.5, 49.5}, {600, 2., 5.}}}});
+  }
 
   void process(UDCollisionFull const& collision, udtracksfull const& tracks)
   {
